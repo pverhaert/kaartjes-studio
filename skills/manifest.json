@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "language": "nl",
+  "description": "Machine-leesbare catalogus van alle runtime kaart-skills voor Kaartjes Studio. De Rust-backend laadt en combineert deze skills deterministisch op basis van taakmodus en actieve instellingen.",
+  "catalogs": {
+    "occasions": "occasions.json",
+    "styles": "styles.json"
+  },
+  "placeholders": {
+    "card_text": "Exacte tekst uit het aparte invoerveld 'Tekst op het kaartje' (kan leeg zijn).",
+    "aspect_ratio": "Ondersteunde Gemini beeldverhouding, bijv. '3:4', '2:3', '1:1', '16:9'.",
+    "format_alias": "Gekozen formaatalias uit de UI, bijv. 'a5_portrait' of '4:5'.",
+    "target_size": "Doelresolutie voor generatie of AI-upscale: '1K', '2K' of '4K'.",
+    "variant_count": "Aantal gevraagde varianten in deze generatie: 1, 2 of 3.",
+    "user_prompt": "Ruwe of verbeterde prompt van de gebruiker.",
+    "settings_summary": "Compacte Nederlandse samenvatting van de gekozen dropdown-instellingen.",
+    "reference_summary": "Overzicht van het aantal bijgevoegde referentiefoto's en of 'In de stijl van' actief is.",
+    "style_reference_attached": "Boolean/tekstuele indicatie of het uploadvak 'In de stijl van' een afbeelding bevat.",
+    "iteration_instruction": "Gerichte aanpassingsopdracht van de gebruiker bij itereren op een geselecteerde canvas-afbeelding."
+  },
+  "skills": [
+    {
+      "id": "person_face_preservation",
+      "path": "references/person-face-preservation.md",
+      "category": "references",
+      "label": "Gezichtsbehoud (mensen)",
+      "default_active": true,
+      "condition": "has_reference_photos",
+      "modes": ["generate", "iterate", "upscale"],
+      "order": 10
+    },
+    {
+      "id": "pet_preservation",
+      "path": "references/pet-preservation.md",
+      "category": "references",
+      "label": "Dierenbehoud",
+      "default_active": true,
+      "condition": "has_reference_photos",
+      "modes": ["generate", "iterate"],
+      "order": 20
+    },
+    {
+      "id": "style_reference",
+      "path": "references/style-reference.md",
+      "category": "references",
+      "label": "Stijlreferentie (In de stijl van)",
+      "default_active": false,
+      "condition": "has_style_reference",
+      "modes": ["generate", "iterate"],
+      "order": 30
+    },
+    {
+      "id": "composition_format",
+      "path": "composition-format.md",
+      "category": "composition",
+      "label": "Formaat, kadering en veilige marges",
+      "default_active": true,
+      "condition": "always_for_image",
+      "modes": ["generate", "iterate"],
+      "order": 60
+    },
+    {
+      "id": "card_text",
+      "path": "card-text.md",
+      "category": "typography",
+      "label": "Exacte kaarttekst en typografie",
+      "default_active": true,
+      "condition": "has_card_text_or_explicit_empty_guard",
+      "modes": ["generate", "iterate", "upscale"],
+      "order": 70
+    },
+    {
+      "id": "clarifying_questions",
+      "path": "workflows/clarifying-questions.md",
+      "category": "workflow",
+      "label": "Verhelderende vragen vóór generatie",
+      "default_active": true,
+      "condition": "mode == 'clarify'",
+      "modes": ["clarify"],
+      "order": 100
+    },
+    {
+      "id": "prompt_enhancer",
+      "path": "workflows/prompt-enhancer.md",
+      "category": "workflow",
+      "label": "Prompt-verbeteraar",
+      "default_active": true,
+      "condition": "mode == 'enhance'",
+      "modes": ["enhance"],
+      "order": 100
+    },
+    {
+      "id": "follow_up_iterate",
+      "path": "workflows/follow-up-iterate.md",
+      "category": "workflow",
+      "label": "Opvolgvraag en gerichte iteratie",
+      "default_active": true,
+      "condition": "mode == 'iterate'",
+      "modes": ["iterate"],
+      "order": 100
+    },
+    {
+      "id": "ai_upscale",
+      "path": "workflows/ai-upscale.md",
+      "category": "workflow",
+      "label": "AI-upscale naar 2K/4K",
+      "default_active": true,
+      "condition": "mode == 'upscale'",
+      "modes": ["upscale"],
+      "order": 100
+    },
+    {
+      "id": "transcribe_audio",
+      "path": "workflows/transcribe-audio.md",
+      "category": "workflow",
+      "label": "Nederlandse spraaktranscriptie",
+      "default_active": true,
+      "condition": "mode == 'transcribe'",
+      "modes": ["transcribe"],
+      "order": 100
+    }
+  ],
+  "composition_order": {
+    "clarify": ["clarifying_questions"],
+    "enhance": ["prompt_enhancer", "occasion", "style"],
+    "generate": [
+      "person_face_preservation",
+      "pet_preservation",
+      "style_reference",
+      "occasion",
+      "style",
+      "composition_format",
+      "card_text",
+      "user_prompt"
+    ],
+    "iterate": [
+      "person_face_preservation",
+      "pet_preservation",
+      "style_reference",
+      "follow_up_iterate",
+      "style",
+      "composition_format",
+      "card_text",
+      "iteration_instruction"
+    ],
+    "upscale": ["ai_upscale", "person_face_preservation", "card_text"],
+    "transcribe": ["transcribe_audio"]
+  }
+}

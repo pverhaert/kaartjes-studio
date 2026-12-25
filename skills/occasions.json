@@ -1,0 +1,549 @@
+{
+  "schema_version": "1.0.0",
+  "default_occasion": "verjaardag",
+  "occasions": [
+    {
+      "id": "nieuwjaar",
+      "label": "Nieuwjaar",
+      "group": "feestdagen",
+      "mood": "feestelijk, hoopvol, sprankelend en warm",
+      "prompt_instructions": "Ontwerp een sprankelende nieuwjaarskaart die een frisse start en een mooi nieuw jaar uitstraalt. Gebruik elegante feestelijke accenten en een heldere, opbeurende lichtinval met ruimte voor een persoonlijke wens.",
+      "symbols": [
+        "champagneglazen",
+        "subtiel vuurwerk",
+        "sterretjes",
+        "gouden confetti",
+        "wintertakjes",
+        "lichtslingers"
+      ],
+      "avoid": [
+        "kitcherig overladen vuurwerk",
+        "willekeurige foute jaartallen als ze niet in de kaarttekst staan",
+        "donkere sombere sfeer"
+      ]
+    },
+    {
+      "id": "kerstmis",
+      "label": "Kerstmis",
+      "group": "feestdagen",
+      "mood": "warm, gezellig, sfeervol en geborgen",
+      "prompt_instructions": "Ontwerp een knusse, hartverwarmende kerstkaart met zachte winterse sfeer en warme lichtaccenten. Combineer klassieke kerstelementen met natuurlijke texturen zodat het geheel tijdloos en oprecht aanvoelt.",
+      "symbols": [
+        "dennentakken",
+        "kerstballen",
+        "kaarslicht",
+        "sterren",
+        "hulstbesjes",
+        "zachte sneeuwvlokken",
+        "warme lichtslingers"
+      ],
+      "avoid": [
+        "harde neonkleuren",
+        "chaotische overvloed aan kerstmannen en tekst",
+        "kille grauwe belichting"
+      ]
+    },
+    {
+      "id": "pasen",
+      "label": "Pasen",
+      "group": "feestdagen",
+      "mood": "fris, licht, lenteachtig en vrolijk",
+      "prompt_instructions": "Ontwerp een lichte, frisse paaskaart met de sfeer van de ontluikende lente. Werk met zachte pasteltinten, natuurlijk daglicht en subtiele seizoensbloemen rondom het hoofdonderwerp.",
+      "symbols": [
+        "lentebloemen",
+        "tulpjes",
+        "paastakjes met katjes",
+        "subtiel beschilderde eieren",
+        "paashazen",
+        "zacht zonlicht"
+      ],
+      "avoid": [
+        "donkere herfst- of wintertinten",
+        "te drukke cartoon-overdaad",
+        "felle synthetische kleuren"
+      ]
+    },
+    {
+      "id": "sinterklaas",
+      "label": "Sinterklaas",
+      "group": "feestdagen",
+      "mood": "speels, nostalgisch, gezellig en avondwarm",
+      "prompt_instructions": "Ontwerp een warme, nostalgische sinterklaaskaart met een gezellige decemberavondsfeer. Denk aan zacht haardvuurlicht, authentiek Nederlands/Vlaams lekkers en een liefdevol, tijdloos karakter.",
+      "symbols": [
+        "ingepakte cadeautjes",
+        "mijter en staf als subtiel decor",
+        "pepernoten",
+        "speculaas",
+        "jute zak",
+        "dakrand met volle maan",
+        "schoentje bij de haard"
+      ],
+      "avoid": [
+        "karikaturale of kwetsende stereotypen",
+        "verwarring met kerstmannen of kerstbomen",
+        "felle koude verlichting"
+      ]
+    },
+    {
+      "id": "valentijnsdag",
+      "label": "Valentijnsdag",
+      "group": "feestdagen",
+      "mood": "romantisch, teder, stijlvol en liefdevol",
+      "prompt_instructions": "Ontwerp een stijlvolle, oprechte valentijnskaart die liefde en verbondenheid uitstraalt zonder goedkoop cliché te worden. Werk met zachte, warme rood-, blush- of perziktinten en intieme belichting.",
+      "symbols": [
+        "rozen of veldbloemen",
+        "subtiele hartvormen",
+        "kaarslicht",
+        "zacht tegenlicht",
+        "linten"
+      ],
+      "avoid": [
+        "overdadige knalroze clipart-hartjes",
+        "platvloerse clichés",
+        "overbelichte flitslook"
+      ]
+    },
+    {
+      "id": "moederdag",
+      "label": "Moederdag",
+      "group": "feestdagen",
+      "mood": "liefdevol, zacht, dankbaar en zonnig",
+      "prompt_instructions": "Ontwerp een warme en waarderende moederdagkaart met zachte lentekleuren en een verzorgde, elegante compositie. Laat natuurlijke bloemen en warm daglicht de genegenheid ondersteunen.",
+      "symbols": [
+        "pioenrozen",
+        "veldboeket",
+        "zonnestralen",
+        "kopje thee",
+        "botanische takjes",
+        "zachte lintjes"
+      ],
+      "avoid": [
+        "steriele kille tinten",
+        "overdrukke kaders die het onderwerp verbergen",
+        "standaard clipart-bloemen"
+      ]
+    },
+    {
+      "id": "vaderdag",
+      "label": "Vaderdag",
+      "group": "feestdagen",
+      "mood": "warm, stoer, oprecht en ontspannen",
+      "prompt_instructions": "Ontwerp een stijlvolle vaderdagkaart met aardse, warme kleuren (diepblauw, bosgroen, amber, warm hout of cognac) en een ontspannen, echte sfeer die waardering en humor of verbondenheid uitstraalt.",
+      "symbols": [
+        "koffiemok",
+        "warme houttextuur",
+        "subtiele natuur- of bosaccenten",
+        "geometrische lijnen",
+        "gouden avondlicht"
+      ],
+      "avoid": [
+        "achterhaalde clichés zoals alleen stropdassen en bierpullen als niet gevraagd",
+        "kinderachtige knalroze decoratie"
+      ]
+    },
+    {
+      "id": "halloween",
+      "label": "Halloween",
+      "group": "feestdagen",
+      "mood": "sfeervol, mysterieus, speels-griezelig en herfstachtig",
+      "prompt_instructions": "Ontwerp een sfeervolle halloweenkaart met rijke herfsttinten, warm pompoen- en kaarslicht tegen diep nachtblauw of paars. Houd het karakter charmant en artistiek in plaats van bloederig of echt eng (tenzij gevraagd).",
+      "symbols": [
+        "uitgesneden pompoenen",
+        "herfstbladeren",
+        "maanlicht",
+        "subtiele spinnenwebben",
+        "kaarsjes",
+        "zwarte kat als silhouet"
+      ],
+      "avoid": [
+        "bloederige horror of gore",
+        "onleesbaar donkere gezichten",
+        "felle platte plastic kleuren"
+      ]
+    },
+    {
+      "id": "koningsdag",
+      "label": "Koningsdag / Nationale feestdag",
+      "group": "feestdagen",
+      "mood": "feestelijk, zonnig, levendig en gezellig",
+      "prompt_instructions": "Ontwerp een opgewekte feestkaart voor Koningsdag of een nationale feestdag met energieke maar smaakvolle accenten (bijv. warm oranje, subtiel rood-wit-blauw of zwart-geel-rood afhankelijk van de context van de gebruiker) en zomers buitenlicht.",
+      "symbols": [
+        "vlaggetjes en slingers",
+        "bloemenkrans",
+        "confetti",
+        "zonnig pleintje of park",
+        "subtiele kroonaccenten"
+      ],
+      "avoid": [
+        "schreeuwerige politieke symbolen",
+        "verblindende neon-oranje vlakken zonder contrast"
+      ]
+    },
+    {
+      "id": "carnaval",
+      "label": "Carnaval",
+      "group": "feestdagen",
+      "mood": "uitbundig, kleurrijk, vrolijk en speels",
+      "prompt_instructions": "Ontwerp een levendige, feestelijke carnavalskaart vol vrolijke kleuren, beweging en warme sfeer. Laat confetti en serpentines het beeld speels omlijsten zonder gezichten te bedekken.",
+      "symbols": [
+        "confetti",
+        "serpentines",
+        "stijlvolle maskers",
+        "vrolijke veren",
+        "bonte slingers",
+        "warme feestverlichting"
+      ],
+      "avoid": [
+        "confetti of maskers over de ogen van geportretteerden",
+        "modderige kleuren",
+        "chaotische visuele ruis"
+      ]
+    },
+    {
+      "id": "suikerfeest",
+      "label": "Suikerfeest (Eid al-Fitr)",
+      "group": "feestdagen",
+      "mood": "feestelijk, gastvrij, sereen en stralend",
+      "prompt_instructions": "Ontwerp een elegante en feestelijke kaart voor het Suikerfeest (Eid al-Fitr) met warme goudtinten, diep nachtblauw of smaragdgroen, verfijnde geometrische patronen en een gastvrije, stralende sfeer.",
+      "symbols": [
+        "wassende maan",
+        "fijne sterren",
+        "sfeervolle lantaarns",
+        "geometrische ornamenten",
+        "bloesemtakken",
+        "subtiel goudwerk"
+      ],
+      "avoid": ["oneerbiedige of slordige religieuze symbolen", "overladen schreeuwerige glitter"]
+    },
+    {
+      "id": "verjaardag",
+      "label": "Verjaardag",
+      "group": "levensgebeurtenissen",
+      "mood": "vrolijk, persoonlijk, feestelijk en hartelijk",
+      "prompt_instructions": "Ontwerp een feestelijke, persoonlijke verjaardagskaart die direct blij maakt. Laat het feestgevoel stralen door warme kleuren, natuurlijke lichtaccenten en smaakvolle feestdecoratie rondom het hoofdonderwerp.",
+      "symbols": [
+        "ballonnen",
+        "verjaardagstaart met kaarsjes",
+        "confetti",
+        "slingers",
+        "feestelijk boeket",
+        "sterretjes"
+      ],
+      "avoid": [
+        "leeftijdsgetallen verzinnen die niet in de kaarttekst of prompt staan",
+        "rommelige clipart-stijl",
+        "confettisnippers op gezichten"
+      ]
+    },
+    {
+      "id": "bedankt",
+      "label": "Bedankt",
+      "group": "levensgebeurtenissen",
+      "mood": "warm, oprecht, dankbaar en licht",
+      "prompt_instructions": "Ontwerp een oprechte, smaakvolle bedankkaart die warmte en waardering overbrengt. Kies een rustige, uitnodigende compositie met natuurlijke, harmonische kleuren.",
+      "symbols": [
+        "veldbloemen",
+        "groene takjes",
+        "warm zonlicht",
+        "subtiel hartje",
+        "natuurlijk papieraccent"
+      ],
+      "avoid": [
+        "overdreven feestballonnen",
+        "schreeuwerige reclamestijl",
+        "kille zakelijke uitstraling"
+      ]
+    },
+    {
+      "id": "innige_deelneming",
+      "label": "Innige deelneming",
+      "group": "levensgebeurtenissen",
+      "mood": "respectvol, ingetogen, troostend, kalm en waardig",
+      "prompt_instructions": "Ontwerp een serene, respectvolle en troostende rouw- of condoleancekaart. Gebruik veel ademruimte, zachte gedempte natuurtinten (zachtgrijs, saliegroen, gebroken wit, warm beige of diep gedempt blauw) en rustige, tijdloze lichtinval. Alle details moeten waardig, kalm en oprecht aanvoelen.",
+      "symbols": [
+        "enkele witte bloem of lelie",
+        "olijf- of eucalyptustak",
+        "zacht kaarsvlammetje",
+        "subtiele vogel of veer",
+        "kalme horizon of ochtendnevel"
+      ],
+      "avoid": [
+        "felle kleuren",
+        "confetti, ballonnen, glitters of feestsymbolen",
+        "luchtige grappen of vrolijke glimlachen die niet passen",
+        "overladen decoratie",
+        "donkere horrorachtige somberheid"
+      ]
+    },
+    {
+      "id": "beterschap",
+      "label": "Beterschap",
+      "group": "levensgebeurtenissen",
+      "mood": "opbeurend, zacht, hoopvol en zorgzaam",
+      "prompt_instructions": "Ontwerp een zachte, opbeurende beterschapskaart die rust, warmte en nieuwe energie uitstraalt. Gebruik fris, vriendelijk daglicht en natuurlijke, kalmerende kleuren.",
+      "symbols": [
+        "zonnestralen",
+        "kamille of madeliefjes",
+        "warme kop thee",
+        "plaid",
+        "groene blaadjes",
+        "zachte regenboogtinten"
+      ],
+      "avoid": [
+        "medische spullen zoals injectienaalden of steriele ziekenhuissfeer",
+        "felle alarmkleuren",
+        "zware sombere tinten"
+      ]
+    },
+    {
+      "id": "gefeliciteerd",
+      "label": "Gefeliciteerd",
+      "group": "levensgebeurtenissen",
+      "mood": "trots, vrolijk, stralend en feestelijk",
+      "prompt_instructions": "Ontwerp een stralende felicitatiekaart die trots en blijdschap viert. Gebruik heldere, stijlvolle accenten en een dynamische maar evenwichtige compositie die bij allerlei mijlpalen past.",
+      "symbols": [
+        "subtiele confetti",
+        "sterretjes",
+        "champagne- of proostaccent",
+        "bloemen",
+        "gouden lichtpuntjes",
+        "slingers"
+      ],
+      "avoid": [
+        "specifieke thema's zoals diploma of baby forceren als de gebruiker daar niet om vroeg",
+        "kinderachtige clipart"
+      ]
+    },
+    {
+      "id": "geboorte",
+      "label": "Geboorte",
+      "group": "levensgebeurtenissen",
+      "mood": "teder, dromerig, puur en verwonderd",
+      "prompt_instructions": "Ontwerp een lieve, zachte geboortekaart met dromerige pasteltinten of natuurlijke aardetinten, zacht licht en delicate details die nieuw leven en tederheid vieren.",
+      "symbols": [
+        "wolkjes",
+        "sterretjes en maantje",
+        "zachte takjes",
+        "kleine voetjes of knuffeltje",
+        "subtiele luchtballon",
+        "veldbloemetjes"
+      ],
+      "avoid": [
+        "harde felle contrasten",
+        "automatisch roze of blauw forceren zonder indicatie",
+        "overladen drukte"
+      ]
+    },
+    {
+      "id": "huwelijk",
+      "label": "Huwelijk",
+      "group": "levensgebeurtenissen",
+      "mood": "elegant, tijdloos, romantisch en feestelijk",
+      "prompt_instructions": "Ontwerp een elegante, tijdloze huwelijkskaart met verfijnde botanie, zachte warme tinten (ivoor, champagne, saliegroen, oudroze of goudaccent) en harmonische lichtinval.",
+      "symbols": [
+        "witte bloemen en groen",
+        "subtiele ringen",
+        "lichtslingers",
+        "zijden lint",
+        "romantisch tegenlicht"
+      ],
+      "avoid": ["goedkope clipart-duiven", "knalneon kleuren", "drukke chaotische achtergronden"]
+    },
+    {
+      "id": "verloving",
+      "label": "Verloving",
+      "group": "levensgebeurtenissen",
+      "mood": "stralend, romantisch, warm en vol vooruitzicht",
+      "prompt_instructions": "Ontwerp een warme en stijlvolle verlovingskaart met sprankelende romantiek, verfijnde bloemaccenten en intiem gouden-uurlicht.",
+      "symbols": [
+        "subtiele glinstering",
+        "champagneglazen",
+        "zachte bloemen",
+        "fijne lichtpuntjes",
+        "warm avondlicht"
+      ],
+      "avoid": ["overdreven grote nep-diamanten", "harde flitsbelichting", "cliché hartjesregen"]
+    },
+    {
+      "id": "jubileum",
+      "label": "Jubileum",
+      "group": "levensgebeurtenissen",
+      "mood": "waardig, feestelijk, warm en trots",
+      "prompt_instructions": "Ontwerp een stijlvolle jubileumkaart die verbondenheid, volharding en trots viert. Gebruik rijke, tijdloze tinten met subtiele metallic- of goudaccenten en warme belichting.",
+      "symbols": [
+        "gouden of zilveren lichtaccenten",
+        "bloemenkrans",
+        "proostglazen",
+        "subtiele botanische lijst",
+        "laurier- of olijftakjes"
+      ],
+      "avoid": [
+        "willekeurige jubileumjaren verzinnen als ze niet zijn opgegeven",
+        "schreeuwerige kortingssticker-stijl"
+      ]
+    },
+    {
+      "id": "pensioen",
+      "label": "Pensioen",
+      "group": "levensgebeurtenissen",
+      "mood": "ontspannen, dankbaar, zonnig en veelbelovend",
+      "prompt_instructions": "Ontwerp een warme, vrolijke pensioenkaart die een nieuw hoofdstuk vol vrijheid en genieten uitstraalt. Werk met uitnodigend zonlicht en een ontspannen, persoonlijke sfeer.",
+      "symbols": [
+        "open horizon",
+        "reiskoffer of kompas als subtiel accent",
+        "koffiekop of strandstoel",
+        "fiets",
+        "gouden namiddaglicht",
+        "feestelijke slingers"
+      ],
+      "avoid": ["grappen over ouderdom die kwetsend overkomen", "grijze vermoeide sfeer"]
+    },
+    {
+      "id": "verhuis",
+      "label": "Verhuis / Nieuwe woning",
+      "group": "levensgebeurtenissen",
+      "mood": "fris, knus, enthousiast en welkom",
+      "prompt_instructions": "Ontwerp een gezellige, frisse kaart voor een verhuis of nieuwe woning. Laat warmte, geborgenheid en een nieuw begin samenkomen in huiselijke tinten en zacht daglicht.",
+      "symbols": [
+        "sleutel met lint",
+        "knus huisje of voordeur",
+        "kamerplantjes",
+        "lichte verhuisdozen als speels accent",
+        "welkomstkrans",
+        "warme raamverlichting"
+      ],
+      "avoid": [
+        "rommelige bouwwerf",
+        "kille lege steriele kamers",
+        "willekeurige fictieve huisnummers"
+      ]
+    },
+    {
+      "id": "geslaagd",
+      "label": "Geslaagd",
+      "group": "levensgebeurtenissen",
+      "mood": "trots, energiek, feestelijk en toekomstgericht",
+      "prompt_instructions": "Ontwerp een energieke, trotse kaart voor iemand die geslaagd is. Laat het succes stralen met frisse compositie, opbeurend licht en subtiele academische of feestelijke elementen.",
+      "symbols": [
+        "opgerold diploma met lint",
+        "confetti",
+        "sterren",
+        "vlaggenlijnen",
+        "subtiele afstudeerhoed",
+        "bloemen"
+      ],
+      "avoid": [
+        "verkeerde opleidingstitels of jaartallen verzinnen",
+        "sombere examenstress-beelden"
+      ]
+    },
+    {
+      "id": "uitnodiging",
+      "label": "Uitnodiging",
+      "group": "levensgebeurtenissen",
+      "mood": "gastvrij, uitnodigend, helder en verzorgd",
+      "prompt_instructions": "Ontwerp een verzorgde, uitnodigende kaart met extra aandacht voor een heldere, opgeruimde indeling zodat de eventuele uitnodigingstekst (datum, tijd, plaats) moeiteloos leesbaar blijft.",
+      "symbols": [
+        "decoratieve omlijsting",
+        "lichtslingers",
+        "botanische hoekjes",
+        "feestelijk tafereel",
+        "warme accenten"
+      ],
+      "avoid": [
+        "extreem drukke achtergrond achter tekstzones",
+        "slecht leesbare priegelige typografie",
+        "verzonnen adressen of tijden"
+      ]
+    },
+    {
+      "id": "welkom",
+      "label": "Welkom",
+      "group": "levensgebeurtenissen",
+      "mood": "open, hartelijk, warm en gastvrij",
+      "prompt_instructions": "Ontwerp een hartelijke welkomstkaart die direct een veilig en gastvrij gevoel geeft. Werk met zacht, uitnodigend licht en een rustige, vriendelijke vormentaal.",
+      "symbols": [
+        "open deur of poort met bloemen",
+        "warme lichtslingers",
+        "groene takjes",
+        "theekop of boeket",
+        "zonnestralen"
+      ],
+      "avoid": ["afstandelijke kille kleuren", "overladen decoratie"]
+    },
+    {
+      "id": "sorry",
+      "label": "Sorry / Excuses",
+      "group": "levensgebeurtenissen",
+      "mood": "oprecht, nederig, zacht en verzoenend",
+      "prompt_instructions": "Ontwerp een oprechte, rustige excuses-kaart met een zachte, verzoenende uitstraling. Houd het ontwerp eenvoudig, warm en integer zonder het gevoel weg te lachen.",
+      "symbols": [
+        "enkele bloem of olijftak",
+        "zachte pasteltinten",
+        "subtiel hartje",
+        "kalm daglicht",
+        "natuurlijke textuur"
+      ],
+      "avoid": [
+        "sarcastische of flauwe grappen",
+        "uitbundige feestconfetti",
+        "harde agressieve kleuren"
+      ]
+    },
+    {
+      "id": "afscheid",
+      "label": "Afscheid & nieuwe stap",
+      "group": "levensgebeurtenissen",
+      "mood": "warm, dankbaar, weemoedig maar hoopvol",
+      "prompt_instructions": "Ontwerp een warme, waarderende afscheidskaart die dankbaarheid voor mooie herinneringen combineert met goede wensen voor een nieuwe stap. Laat het licht hoopvol en uitnodigend zijn.",
+      "symbols": [
+        "pad of horizon",
+        "opstijgende vogels of papieren vliegtuigje",
+        "zonsondergang",
+        "bloemen",
+        "subtiel kompas",
+        "warme lichtaccenten"
+      ],
+      "avoid": ["zware rouwsfeer die niet bedoeld is", "kille zakelijke stockfoto-look"]
+    },
+    {
+      "id": "liefde_vriendschap",
+      "label": "Liefde & vriendschap",
+      "group": "levensgebeurtenissen",
+      "mood": "warm, verbonden, speels of teder",
+      "prompt_instructions": "Ontwerp een warme kaart die echte vriendschap of liefde viert. Creëer een intieme, oprechte sfeer waarin verbondenheid, vertrouwen en plezier voelbaar zijn.",
+      "symbols": [
+        "veldbloemen",
+        "warm avondlicht",
+        "twee kopjes koffie of thee",
+        "sterrenhemel",
+        "zachte kleurvlakken"
+      ],
+      "avoid": ["plastic clichés", "overdreven kitscherige neonhartjes"]
+    },
+    {
+      "id": "zomaar",
+      "label": "Zomaar / Een groet",
+      "group": "levensgebeurtenissen",
+      "mood": "licht, vriendelijk, spontaan en alledaags warm",
+      "prompt_instructions": "Ontwerp een fijne, ongecompliceerde kaart om zomaar iemand een glimlach te bezorgen. Werk met zacht daglicht, een fris kleurenpalet en een relaxte, toegankelijke uitstraling.",
+      "symbols": [
+        "seizoensbloemen",
+        "zonlicht",
+        "vogeltje",
+        "natuurlijke bladeren",
+        "rustige sfeervolle achtergrond"
+      ],
+      "avoid": ["overdreven feestballonnen", "stijve formele omlijsting"]
+    },
+    {
+      "id": "custom",
+      "label": "Vrije keuze",
+      "group": "vrij",
+      "mood": "bepaald door de prompt van de gebruiker",
+      "prompt_instructions": "Volg de gelegenheid, sfeer en symboliek die de gebruiker in de eigen prompt beschrijft. Houd het kaartontwerp coherent, verzorgd en passend bij de gekozen stijl en beeldverhouding.",
+      "symbols": [],
+      "avoid": ["ongewenste standaard feestsymbolen toevoegen die niet in de prompt staan"]
+    }
+  ]
+}

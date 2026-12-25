@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs & installers (upload .exe / .msi via GitHub Releases, never commit)
+dist/
+dist-ssr/
+releases/
+*.exe
+*.msi
+src-tauri/target/
+src-tauri/gen/
+
+# Vite / caches
+.vite/
+.vite-temp/
+.vitest-cache/
+*.tsbuildinfo
+
+# Environment, secrets & app-scoped settings (never commit API keys or local settings)
+.env
+.env.*
+!.env.example
+settings.local.json
+app_settings.json
+app_secret.key
+*.key
+
+# Local app data / exports / SQLite (if accidentally placed inside repo)
+data/
+exports/
+*.db
+*.db-wal
+*.db-shm
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo

@@ -1,0 +1,63 @@
+[package]
+name = "kaartjes-studio"
+version = "0.1.0"
+description = "Kaartjes Studio — Windows-desktopapp voor het ontwerpen van gepersonaliseerde kaartjes met Gemini op een oneindig canvas."
+authors = ["Kaartjes Studio"]
+edition = "2021"
+
+[lib]
+name = "kaartjes_studio_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+
+# Serialization & errors
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+
+# Async runtime & HTTP (rustls only — avoids OpenSSL dependency on Windows)
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "fs", "sync", "time"] }
+reqwest = { version = "0.12", default-features = false, features = [
+  "json",
+  "rustls-tls",
+  "http2",
+  "charset",
+  "multipart",
+] }
+
+# Local SQLite metadata storage (bundled SQLite — zero external install required)
+rusqlite = { version = "0.44", features = ["bundled"] }
+
+# Image processing & export (PNG, JPG, lossless + lossy WebP)
+image = { version = "0.25", default-features = false, features = [
+  "png",
+  "jpeg",
+  "webp",
+  "gif",
+  "bmp",
+] }
+webp = "0.3"
+
+# Encoding, IDs & timestamps
+base64 = "0.22"
+uuid = { version = "1", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }
+
+# App-scoped encrypted API key storage (NOT Windows Credential Manager)
+aes-gcm = "0.11"
+rand = "0.10"
+sha2 = "0.11"
+zeroize = { version = "1", features = ["derive"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

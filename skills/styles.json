@@ -1,0 +1,316 @@
+{
+  "schema_version": "1.0.0",
+  "default_style": "aquarel",
+  "styles": [
+    {
+      "id": "realistisch",
+      "label": "Realistisch",
+      "group": "fotografisch",
+      "prompt_instructions": "Natuurlijk, geloofwaardig realistisch kaartontwerp dat aanvoelt als een authentieke, hoogwaardige opname of scène met kloppende verhoudingen en echte materialen.",
+      "face_adaptation": "Behoud de exacte gezichtsstructuur, huidtint, ogen, wenkbrauwen, neus, lippen, kapsel en leeftijdskenmerken uit de referentiefoto's zonder kunstmatige retouchering.",
+      "lighting_texture": "Zacht natuurlijk daglicht of sfeervol omgevingslicht, geloofwaardige schaduwen en subtiele natuurlijke dieptescherpte.",
+      "avoid": ["plastic huid", "overmatige HDR-bewerking", "onrealistische neonkleuren"]
+    },
+    {
+      "id": "fotorealistisch",
+      "label": "Fotorealistisch",
+      "group": "fotografisch",
+      "prompt_instructions": "Ultra-gedetailleerde fotorealistische kwaliteit zoals vastgelegd met een professionele full-frame camera en hoogwaardige portretlens. Echte optische bokeh, scherpe details op de ogen en rijke kleurdiepte.",
+      "face_adaptation": "Fotografische 1-op-1 gelijkenis met de referentiefoto's: poriën, lachrimpels, brilreflecties, exacte haarlijn en oogkleur blijven volkomen authentiek.",
+      "lighting_texture": "Cinematisch of natuurlijk portretlicht (bijv. zacht vensterlicht of gouden uur), fijne analoge filmkorrel en authentieke stoftexturen.",
+      "avoid": ["AI-glans op huid", "synthetische symmetrie", "wazige of vervormde vingers en ogen"]
+    },
+    {
+      "id": "aquarel",
+      "label": "Aquarel",
+      "group": "schilderkunst",
+      "prompt_instructions": "Handgeschilderde aquarelillustratie met transparante kleurlagen, zachte kleurovergangen, subtiele bloemranden en zichtbaar koudgeperst aquarelpapier rondom het onderwerp.",
+      "face_adaptation": "Schilder de gezichten met fijnere, gecontroleerde penseelstreken en heldere definitie rond ogen, neus, mond en haarlijn zodat elke persoon ondanks de zachte aquareltextuur direct herkenbaar blijft.",
+      "lighting_texture": "Luchtige, heldere belichting waar het lichte papier doorheen schijnt, delicate pigmentrandjes en zachte textuur van katoenpapier.",
+      "avoid": [
+        "modderige donkere vlekken over het gezicht",
+        "harde zwarte digitale omtreklijnen",
+        "overbelichte uitgebleekte gezichtstrekken"
+      ]
+    },
+    {
+      "id": "olieverf",
+      "label": "Olieverf",
+      "group": "schilderkunst",
+      "prompt_instructions": "Klassiek olieverfschilderij met rijke pigmentdiepte, gelaagde penseelstreken en subtiel impasto-reliëf in de achtergrond en accenten, met een warme galeriewaardige uitstraling.",
+      "face_adaptation": "Modelleer elk gezicht zorgvuldig met fijne, realistische overgangen (alla prima / klassiek portret) en getrouwe gelaatsproporties; vermijd dikke grove verfklodders over ogen en lippen.",
+      "lighting_texture": "Rijk chiaroscuro of warm zijlicht, zichtbare linnen canvasstructuur en subtiele glans van olieverflagen.",
+      "avoid": ["vlakke digitale vectorlook", "te grove vegen die ogen of mond uitwissen"]
+    },
+    {
+      "id": "gouache",
+      "label": "Gouache",
+      "group": "schilderkunst",
+      "prompt_instructions": "Moderne, fluweelmatte gouache-illustratie met dekkende, rijke kleurvlakken, speelse penseelstreken en een ambachtelijk, eigentijds wenskaartkarakter.",
+      "face_adaptation": "Houd gelaatsvormen, ogen, wenkbrauwen, neus, mond en kapsel nauwkeurig getrouw aan de referentiefoto's met schone kleurvlakken en fijne accentlijntjes.",
+      "lighting_texture": "Matte, krijtachtige pigmentdekking op dik structuurpapier met zachte handgeschilderde randjes en warme contrasten.",
+      "avoid": ["glanzend 3D-plastic", "onherkenbaar vereenvoudigde stip-oogjes"]
+    },
+    {
+      "id": "pentekening",
+      "label": "Pentekening",
+      "group": "tekenkunst",
+      "prompt_instructions": "Verfijnde illustratieve pentekening (fineliner en/of kroontjespen) met elegante inktlijnen, subtiele arceringen (cross-hatching) en optioneel enkele lichte accentkleur-wassen op warm off-white papier.",
+      "face_adaptation": "Teken de exacte contouren van ogen, irisrichting, neusbrug, mondhoek, kaaklijn, bril en haar met uiterst precieze, karakteristieke lijnvoering; gebruik subtiele fijne arcering voor gelijkenis en diepte.",
+      "lighting_texture": "Hoog contrast tussen inktlijnen en papier, organische penbreedte-variatie en fijne katoenpapierkorrel.",
+      "avoid": [
+        "karikaturale overdrijving",
+        "dikke rommelige zwarte vlekken in het gezicht",
+        "gekartelde digitale pixel-lijnen"
+      ]
+    },
+    {
+      "id": "potloodschets",
+      "label": "Potloodschets",
+      "group": "tekenkunst",
+      "prompt_instructions": "Sfeervolle, handgetekende grafiet- en/of kleurpotloodschets met zachte schaduwopbouw, fijne potloodlijnen en zichtbare schetspapierstructuur.",
+      "face_adaptation": "Gebruik zorgvuldige portretverhoudingen en zachte gradaties van grafiet/potlood om elk gelaatstrek, blik, rimpel en kapsel uit de referentiefoto's levensecht en herkenbaar te vangen.",
+      "lighting_texture": "Zachte toonovergangen op licht getextureerd tekenpapier, subtiele losse contourlijnen in de randen en hoge verfijning bij de ogen.",
+      "avoid": [
+        "kinderachtig gekrabbel",
+        "harde digitale filters",
+        "uitgewiste ogen of neusvleugels"
+      ]
+    },
+    {
+      "id": "houtskool",
+      "label": "Houtskool",
+      "group": "tekenkunst",
+      "prompt_instructions": "Expressieve, elegante houtskooltekening op warm getint papier met diepe fluwelen zwarttinten, zachte doezelschaduwen en lichte krijthooglichten.",
+      "face_adaptation": "Concentreer de scherpste tekening en subtielste licht-donkerovergangen op de gezichten, zodat botstructuur, oogopslag, haarlijn en unieke kenmerken feilloos herkenbaar zijn.",
+      "lighting_texture": "Rijke korrelige houtskooltextuur, dramatische maar zachte lichtinval en tactiele papiervezel.",
+      "avoid": [
+        "overmatig zwarte roetvlekken over gelaatstrekken",
+        "onrustige veegsporen dwars door de ogen"
+      ]
+    },
+    {
+      "id": "pastelkrijt",
+      "label": "Pastelkrijt",
+      "group": "tekenkunst",
+      "prompt_instructions": "Zachte, warme pastelkrijttekening met fluwelen kleurverlopen, poederige toetsen en een poëtische, dromerige sfeer op subtiel gekleurd pastelpapier.",
+      "face_adaptation": "Werk gelaatstrekken zacht maar gedetailleerd uit met nauwkeurige verhoudingen voor ogen, neus, mond en haar, zodat de persoon liefdevol en direct herkenbaar is.",
+      "lighting_texture": "Fluwerige krijtkorrel, warme vervloeiende kleurlagen en lichte omlijning met fijn pastelpotlood.",
+      "avoid": ["wazige ongedefinieerde gezichten", "felle synthetische laserlijnen"]
+    },
+    {
+      "id": "retro_vintage",
+      "label": "Retro / Vintage",
+      "group": "grafisch_retro",
+      "prompt_instructions": "Stijlvolle retro/vintage illustratie of ansichtkaart uit de jaren '50–'70 met licht vervaagde warme kleuren, klassieke compositie en nostalgisch drukwerkgevoel.",
+      "face_adaptation": "Zet de echte gezichten uit de referentiefoto's om in een klassieke, getrouwe retro-portretweergave met exacte oog-, neus-, mond- en haarkenmerken.",
+      "lighting_texture": "Zacht gedempte tinten (mosterd, salie, warm koraal, crème, petroleum), lichte papiervergeling, subtiele halftoon- of offset-druktextuur.",
+      "avoid": [
+        "overmatige krassen of vlekken op de gezichten",
+        "gezichten vervangen door een generieke jaren-'50 tekening"
+      ]
+    },
+    {
+      "id": "art_deco",
+      "label": "Art Deco",
+      "group": "grafisch_retro",
+      "prompt_instructions": "Luxueuze Art Deco-stijl uit de jaren '20/'30 met symmetrische geometrische kaders, verfijnde lijndecoraties, waaier- en zonnestraalmotieven en een rijke, chique uitstraling.",
+      "face_adaptation": "Stileer kleding, achtergrond en kader krachtig in Art Deco, maar behoud in de gezichten verfijnde, getrouwe gelaatstrekken en herkenbare uitdrukking zonder overmatige geometrische vervorming.",
+      "lighting_texture": "Diepe juweeltinten (smaragd, nachtblauw, bordeaux, zwart of crème) met verfijnde matte goud- en koperaccenten en lichte metallic glans.",
+      "avoid": ["hoekige kubistische gezichten", "kitsch-glitter dat typografie overheerst"]
+    },
+    {
+      "id": "pop_art",
+      "label": "Pop Art",
+      "group": "grafisch_retro",
+      "prompt_instructions": "Kleurrijke, energieke Pop Art-stijl met gedurfde kleurvlakken, strak contrast en subtiele Ben-Day halftoonpunten voor een iconisch en speels resultaat.",
+      "face_adaptation": "Zet de exacte schaduw- en lichtlijnen van de referentiegezichten om in herkenbare grafische kleurvlakken en strakke lijnen; vermijd te zware stippatronen over de pupillen en lippen.",
+      "lighting_texture": "Krachtige, verzadigde zeefdruktinten, helder contrast en fijne rastertextuur op mat posterpapier.",
+      "avoid": [
+        "onherkenbare abstracte vlekken",
+        "verwarrende kleuren door het gezicht die expressie verbergen"
+      ]
+    },
+    {
+      "id": "risografie",
+      "label": "Risografie",
+      "group": "grafisch_retro",
+      "prompt_instructions": "Eigentijdse risografie-prent (riso print) met een beperkt, harmonisch palet van 3–4 transparant overlappende inktkleuren, lichte riso-registratieverschuiving in de randen en rijke korrel.",
+      "face_adaptation": "Houd de registratie op de gezichten strak en nauwkeurig (alleen een subtiel artistiek randje elders) zodat gelaatstrekken, blik en kapsel scherp en herkenbaar blijven.",
+      "lighting_texture": "Karaktervolle sojainkt-korrel, transparante kleurmenging op warm natuurpapier en minimalistisch grafisch ritme.",
+      "avoid": ["zware kleurverschuiving dwars door ogen/mond", "fotografische glans"]
+    },
+    {
+      "id": "linosnede",
+      "label": "Linosnede",
+      "group": "grafisch_retro",
+      "prompt_instructions": "Ambachtelijke linosnede / blokdruk met ritmisch uitgesneden lijnen, krachtige organische vormen en een warm, tactiel drukkerskarakter in 2–4 goed gekozen kleuren.",
+      "face_adaptation": "Vertaal het gezicht met slim geplaatste, zuivere gutslijnen rond ogen, wenkbrauwen, neusvleugels, mond en kaaklijn zodat de herkenbaarheid verbluffend sterk blijft ondanks het grafische medium.",
+      "lighting_texture": "Subtiele onregelmatige inktdekking, zichtbare papiervezel en scherp contrast tussen uitgesneden licht en gedrukt donker.",
+      "avoid": [
+        "volledig dichtgesmeerde zwarte gezichtsvlakken",
+        "te grove willekeurige strepen over het oog"
+      ]
+    },
+    {
+      "id": "klei_claymation",
+      "label": "Klei / Claymation",
+      "group": "ambacht_3d",
+      "prompt_instructions": "Charmante, handgemaakte stop-motion klei- of boetseerkunst (claymation) met tastbare matte klei, subtiele vingerafdrukjes, kleine handgevormde rekwisieten en een warme miniatuurset.",
+      "face_adaptation": "Boetseer elke persoon als een liefdevol kleifiguurtje dat wél exact dezelfde gezichtsverhoudingen, oogvorm/kleur, wenkbrauwen, neusvorm, mond, bril, kapsel en leeftijdskenmerken als de referentiefoto heeft — nooit een generiek rond poppetje.",
+      "lighting_texture": "Warme miniatuur-studiobelichting met zachte schaduwen, echte macro-dieptescherpte en tastbare boetseerklei-textuur.",
+      "avoid": [
+        "identieke ronde knopneus-poppetjes",
+        "overdreven cartoonogen die het gezicht vervreemden",
+        "glanzend glad plastic"
+      ]
+    },
+    {
+      "id": "papier_cutout",
+      "label": "Papier-cutout",
+      "group": "ambacht_3d",
+      "prompt_instructions": "Gelaagde papier-cutout kunst (paper craft / schaduwdoos) opgebouwd uit strak gesneden vellen gekleurd structuurpapier met subtiele diepteschaduwen tussen elke laag.",
+      "face_adaptation": "Bouw de portretten op met fijne, nauwkeurig gesneden papierlagen voor gezichtscontour, ogen, wenkbrauwen, neus, lippen, bril en haar; bewaar de echte gelijkenis door verfijnde detail-laagjes.",
+      "lighting_texture": "Zacht zijlicht dat subtiele echte slagschaduwen werpt tussen de papierlagen, zichtbare vezel van gekleurd karton.",
+      "avoid": [
+        "platte digitale vector zonder papierdiepte",
+        "te grove vormen waardoor gezichten op abstracte maskers lijken"
+      ]
+    },
+    {
+      "id": "origami",
+      "label": "Origami",
+      "group": "ambacht_3d",
+      "prompt_instructions": "Verfijnde origami- en gevouwen-papiercompositie waarbij decoraties, bloemen, kledingaccenten en achtergrond bestaan uit kunstig gevouwen, facetachtige papiervormen.",
+      "face_adaptation": "Combineer strakke origami-accenten in de omgeving en kleding met subtieler, fijngevouwen en rijk gedefinieerd portretwerk zodat ogen, neus, mond en kapsel uit de referentiefoto's duidelijk herkenbaar blijven.",
+      "lighting_texture": "Zachte studioverlichting over matte en licht zijdeachtige washi- en origamipapieren met scherpe vouwlijnen en zachte schaduwen.",
+      "avoid": ["gezicht opvouwen tot een onherkenbare kubus of driehoek", "harde metaalglans"]
+    },
+    {
+      "id": "borduurwerk",
+      "label": "Borduurwerk",
+      "group": "ambacht_3d",
+      "prompt_instructions": "Warm, handgemaakt textiel- en borduurkunstwerk met fijne steken (satijnsteek, kettingsteek, Franse knoopjes) op natuurlijk linnen of katoenen doek.",
+      "face_adaptation": "Gebruik uiterst fijne draadrichtingen en subtiele kleurnuances (draadschilderen / needle painting) op de gezichten zodat oogopslag, neus, lippen, bril en haarlijn duidelijk en liefdevol herkenbaar blijven.",
+      "lighting_texture": "Zacht strijklicht over de tastbare katoengarens en het geweven linnen, met zichtbare draaddikte en lichte reliëfschaduw.",
+      "avoid": [
+        "grove kruissteekblokjes over het gezicht waardoor gelijkenis verdwijnt",
+        "glimmend plastic effect"
+      ]
+    },
+    {
+      "id": "glas_in_lood",
+      "label": "Glas-in-lood",
+      "group": "ambacht_3d",
+      "prompt_instructions": "Stralend glas-in-lood ontwerp met rijke, doorschijnende kleurvlakken, verfijnde donkere loodlijnen en een warme, majestueuze uitstraling alsof zonlicht door gekleurd glas valt.",
+      "face_adaptation": "Houd de loodlijnen rond en in het gezicht subtiel, dun en strategisch langs natuurlijke contouren; gebruik fijn gebrandschilderd glasdetail (grisaille) voor ogen, neus, mond en haar zodat de persoon duidelijk herkenbaar blijft.",
+      "lighting_texture": "Warm doorschijnend tegenlicht, subtiele glasbelletjes en textuur, rijke diepe kleuren met stralende hooglichten.",
+      "avoid": [
+        "dikke zwarte loodstrepen dwars door ogen of pupillen",
+        "vlak ondoorzichtig clipart"
+      ]
+    },
+    {
+      "id": "3d_animatie",
+      "label": "3D-animatie",
+      "group": "ambacht_3d",
+      "prompt_instructions": "Warm, filmisch 3D-animatieontwerp met zachte ronde vormen, rijke materiaaleigenschappen, expressieve belichting en een verzorgde hedendaagse bioscoopkwaliteit.",
+      "face_adaptation": "Vertaal elke persoon getrouw naar een hoogwaardig 3D-karakter met exact dezelfde gezichtsvorm, oogafstand, neus, mond, bril, kapsel en unieke trekken uit de referentiefoto's (geen generiek standaardfiguur).",
+      "lighting_texture": "Zachte subsurface scattering op huid, warme rim-lighting, cinematische bokeh en tastbare stoffen en haardetails.",
+      "avoid": [
+        "griezelig levenloze poppenogen (uncanny valley)",
+        "te overdreven babyface-vervorming van volwassenen"
+      ]
+    },
+    {
+      "id": "pixel_art",
+      "label": "Pixel art",
+      "group": "illustratie",
+      "prompt_instructions": "Sfeervolle, ambachtelijke high-resolution pixel art-illustratie met een samenhangend, warm kleurenpalet, doordachte dithering en een charmante retro-game esthetiek.",
+      "face_adaptation": "Gebruik een voldoende hoge pixeldichtheid op de gezichten en plaats elke pixel bewust voor ogen, wenkbrauwen, neus, mond, bril en haarlijn zodat elke persoon meteen herkenbaar is.",
+      "lighting_texture": "Strakke vierkante pixels zonder onscherp opschalingswaas, rijke kleurshades en sfeervolle pixel-lichteffecten.",
+      "avoid": [
+        "te lage blokkerige resolutie waardoor gezichten onleesbaar worden",
+        "gemengde wazige penselen met pixels"
+      ]
+    },
+    {
+      "id": "stripboek",
+      "label": "Stripboek / Comic",
+      "group": "illustratie",
+      "prompt_instructions": "Levendige stripboek- / graphic novel-illustratie met karaktervolle inktlijnen, dynamische maar overzichtelijke compositie en rijke, verzorgde inkleuring (bijv. Europese klare lijn of moderne graphic novel).",
+      "face_adaptation": "Teken de gezichten herkenbaar en karaktervol met getrouwe verhoudingen, kapsel, bril en gelaatsuitdrukking; vermijd anonieme standaard stripkoppen.",
+      "lighting_texture": "Zuivere zwarte inktlijnen, fraaie kleurgradaties of subtiele rasterpuntjes en warm mat papiergevoel.",
+      "avoid": [
+        "ongevraagde tekstballonnen of geluidseffecten ('POW!')",
+        "karikaturale overdrijving van neus of kin"
+      ]
+    },
+    {
+      "id": "anime_manga",
+      "label": "Anime / Manga",
+      "group": "illustratie",
+      "prompt_instructions": "Verfijnde, poëtische anime-/manga-illustratie met schone lijnvoering, sfeervolle achtergronden (zachte luchten, bokeh, seizoenslicht) en harmonieuze filmische kleuren.",
+      "face_adaptation": "Behoud ondanks de verfijnde anime-estetiek de herkenbare gelaatsverhoudingen, haarlijn, haarkleur, oogkleur, bril, gezichtshaar, leeftijd en uitdrukking van elke persoon uit de referentiefoto's.",
+      "lighting_texture": "Zacht cinematisch tegenlicht, stralende lichtslierten, heldere cel-shading met vloeiende overgangen.",
+      "avoid": [
+        "alle gezichten identiek maken",
+        "ongevraagd tieners maken van volwassenen of ouderen"
+      ]
+    },
+    {
+      "id": "minimalistisch_vector",
+      "label": "Minimalistisch vector",
+      "group": "illustratie",
+      "prompt_instructions": "Strak, modern minimalistisch vectorontwerp met gebalanceerde geometrische kleurvlakken, veel rustige ademruimte en een tijdloos, Scandinavisch ogend palet.",
+      "face_adaptation": "Reduceer ruis in de achtergrond, maar houd in elk gezicht de karakteristieke silhouetten van haar, kaak, bril, ogen, wenkbrauwen, neus en mond subtiel en herkenbaar gedefinieerd.",
+      "lighting_texture": "Scherpe, schone kleurvlakken met eventueel een hele lichte matte papierkorrel om warmte toe te voegen.",
+      "avoid": [
+        "volledig gezichtsloze blanco silhouetten als er referentiefoto's zijn bijgevoegd",
+        "schreeuwerige overbodige verlopen"
+      ]
+    },
+    {
+      "id": "botanische_illustratie",
+      "label": "Botanische illustratie",
+      "group": "illustratie",
+      "prompt_instructions": "Verfijnde botanische illustratie met gedetailleerde bloemen, bladeren en takjes (geïnspireerd door klassieke natuurgidsen) die harmonisch en sierlijk rondom het onderwerp zijn geschikt.",
+      "face_adaptation": "Geef mensen en dieren op dezelfde klassieke, liefdevolle en verfijnde manier weer met getrouwe portretgelijkenis en heldere, fijne gelaatstrekken.",
+      "lighting_texture": "Zachte, natuurlijke belichting op warm ivoor- of perkamentpapier met subtiele pentekening en fijne aquarellagen.",
+      "avoid": [
+        "takjes of bloemen over ogen en gezichten laten groeien",
+        "kille steriele achtergrond"
+      ]
+    },
+    {
+      "id": "sprookjesboek",
+      "label": "Sprookjesboek",
+      "group": "illustratie",
+      "prompt_instructions": "Betoverende prentenboek- en sprookjesboekillustratie vol warmte, verbeelding, fijne decoratieve details en een tijdloos nostalgisch gevoel.",
+      "face_adaptation": "Vertaal elke persoon liefdevol naar een klassieke sprookjesboekillustratie met volledig herkenbare oogopslag, neus, mond, haarkleur, bril en unieke kenmerken.",
+      "lighting_texture": "Gouden sprookjesachtig licht, subtiele sterretjes of stofjes in de lucht en rijke textuur van krijt, gouache en aquarel op dik boekpapier.",
+      "avoid": ["enge duistere monsterstijl", "gezichten vervormen tot anonieme sprookjesfiguren"]
+    },
+    {
+      "id": "neon_cyberpunk",
+      "label": "Neon / Cyberpunk",
+      "group": "illustratie",
+      "prompt_instructions": "Stijlvolle, moderne neon-/cyberpunk-illustratie met sfeervolle gloeiende accenten in cyaan, magenta, amber of elektrisch blauw tegen diepe avond- of nachtkleuren.",
+      "face_adaptation": "Verlicht de gezichten met een gebalanceerd, flatterend hoofdlicht zodat alle echte gelaatstrekken, oogkleur en identiteit kraakhelder herkenbaar blijven naast de neon-reflecties.",
+      "lighting_texture": "Scherpe lichtreflecties, lichte atmosferische nevel, subtiele bokeh van stadslichten en rijke contrasten.",
+      "avoid": [
+        "gezichten verdrinken in felroze of blauwe kleurzweem",
+        "rommelige futuristische tekens of logo's"
+      ]
+    },
+    {
+      "id": "custom",
+      "label": "Vrije keuze",
+      "group": "vrij",
+      "prompt_instructions": "Volg de visuele stijl, het medium en de textuur die de gebruiker in de eigen prompt (en/of in de afbeelding 'In de stijl van') omschrijft.",
+      "face_adaptation": "Pas de gevraagde vrije stijl toe zonder de gezichtsidentiteit uit de referentiefoto's te verliezen: behoud altijd de echte gelaatsstructuur, ogen, neus, mond, kapsel en leeftijdskenmerken.",
+      "lighting_texture": "Stem licht, contrast en oppervlaktetextuur harmonisch af op de gekozen vrije stijlbeschrijving.",
+      "avoid": ["stijlelementen toevoegen die botsen met de prompt van de gebruiker"]
+    }
+  ]
+}
