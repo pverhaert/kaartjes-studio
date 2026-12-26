@@ -456,7 +456,7 @@ export function ExportModal({
                 className="rounded-xl px-3 py-2 text-xs"
                 style={{ backgroundColor: 'var(--surface-muted)', color: 'var(--text-secondary)' }}
               >
-                PNG is verliesvrij — geen compressieschuif nodig.
+                PNG is verliesvrij: geen compressieschuif nodig.
               </p>
             )}
 

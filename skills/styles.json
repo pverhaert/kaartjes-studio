@@ -102,7 +102,7 @@
       "id": "retro_vintage",
       "label": "Retro / Vintage",
       "group": "grafisch_retro",
-      "prompt_instructions": "Stijlvolle retro/vintage illustratie of ansichtkaart uit de jaren '50–'70 met licht vervaagde warme kleuren, klassieke compositie en nostalgisch drukwerkgevoel.",
+      "prompt_instructions": "Stijlvolle retro/vintage illustratie of ansichtkaart uit de jaren '50-'70 met licht vervaagde warme kleuren, klassieke compositie en nostalgisch drukwerkgevoel.",
       "face_adaptation": "Zet de echte gezichten uit de referentiefoto's om in een klassieke, getrouwe retro-portretweergave met exacte oog-, neus-, mond- en haarkenmerken.",
       "lighting_texture": "Zacht gedempte tinten (mosterd, salie, warm koraal, crème, petroleum), lichte papiervergeling, subtiele halftoon- of offset-druktextuur.",
       "avoid": [
@@ -135,7 +135,7 @@
       "id": "risografie",
       "label": "Risografie",
       "group": "grafisch_retro",
-      "prompt_instructions": "Eigentijdse risografie-prent (riso print) met een beperkt, harmonisch palet van 3–4 transparant overlappende inktkleuren, lichte riso-registratieverschuiving in de randen en rijke korrel.",
+      "prompt_instructions": "Eigentijdse risografie-prent (riso print) met een beperkt, harmonisch palet van 3-4 transparant overlappende inktkleuren, lichte riso-registratieverschuiving in de randen en rijke korrel.",
       "face_adaptation": "Houd de registratie op de gezichten strak en nauwkeurig (alleen een subtiel artistiek randje elders) zodat gelaatstrekken, blik en kapsel scherp en herkenbaar blijven.",
       "lighting_texture": "Karaktervolle sojainkt-korrel, transparante kleurmenging op warm natuurpapier en minimalistisch grafisch ritme.",
       "avoid": ["zware kleurverschuiving dwars door ogen/mond", "fotografische glans"]
@@ -144,7 +144,7 @@
       "id": "linosnede",
       "label": "Linosnede",
       "group": "grafisch_retro",
-      "prompt_instructions": "Ambachtelijke linosnede / blokdruk met ritmisch uitgesneden lijnen, krachtige organische vormen en een warm, tactiel drukkerskarakter in 2–4 goed gekozen kleuren.",
+      "prompt_instructions": "Ambachtelijke linosnede / blokdruk met ritmisch uitgesneden lijnen, krachtige organische vormen en een warm, tactiel drukkerskarakter in 2-4 goed gekozen kleuren.",
       "face_adaptation": "Vertaal het gezicht met slim geplaatste, zuivere gutslijnen rond ogen, wenkbrauwen, neusvleugels, mond en kaaklijn zodat de herkenbaarheid verbluffend sterk blijft ondanks het grafische medium.",
       "lighting_texture": "Subtiele onregelmatige inktdekking, zichtbare papiervezel en scherp contrast tussen uitgesneden licht en gedrukt donker.",
       "avoid": [
@@ -157,7 +157,7 @@
       "label": "Klei / Claymation",
       "group": "ambacht_3d",
       "prompt_instructions": "Charmante, handgemaakte stop-motion klei- of boetseerkunst (claymation) met tastbare matte klei, subtiele vingerafdrukjes, kleine handgevormde rekwisieten en een warme miniatuurset.",
-      "face_adaptation": "Boetseer elke persoon als een liefdevol kleifiguurtje dat wél exact dezelfde gezichtsverhoudingen, oogvorm/kleur, wenkbrauwen, neusvorm, mond, bril, kapsel en leeftijdskenmerken als de referentiefoto heeft — nooit een generiek rond poppetje.",
+      "face_adaptation": "Boetseer elke persoon als een liefdevol kleifiguurtje dat wél exact dezelfde gezichtsverhoudingen, oogvorm/kleur, wenkbrauwen, neusvorm, mond, bril, kapsel en leeftijdskenmerken als de referentiefoto heeft, nooit een generiek rond poppetje.",
       "lighting_texture": "Warme miniatuur-studiobelichting met zachte schaduwen, echte macro-dieptescherpte en tastbare boetseerklei-textuur.",
       "avoid": [
         "identieke ronde knopneus-poppetjes",

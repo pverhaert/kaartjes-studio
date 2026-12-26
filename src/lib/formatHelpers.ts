@@ -712,5 +712,16 @@ export function formatChatContentForDisplay(raw: string): string {
     return parts.join('\n\n');
   }
 
-  return raw;
+  return raw.replace(/\s*\u2014\s*/g, ', ').replace(/\u2013/g, '-');
+}
+
+/** Convert a 0-based reference index to Excel-style letters: 0 -> A, 1 -> B, ..., 26 -> AA. */
+export function referenceLabelForIndex(index: number): string {
+  let n = Math.max(0, Math.floor(index));
+  let label = '';
+  do {
+    label = String.fromCharCode(65 + (n % 26)) + label;
+    n = Math.floor(n / 26) - 1;
+  } while (n >= 0);
+  return label;
 }

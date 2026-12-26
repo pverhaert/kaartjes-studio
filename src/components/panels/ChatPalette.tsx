@@ -23,7 +23,11 @@ import {
   isAudioRecorderError,
   mapMediaErrorToDutch,
 } from '../../lib/audioRecorder';
-import { formatChatContentForDisplay, formatDateTimeNl } from '../../lib/formatHelpers';
+import {
+  formatChatContentForDisplay,
+  formatDateTimeNl,
+  referenceLabelForIndex,
+} from '../../lib/formatHelpers';
 import { useFloatingPanel } from './useFloatingPanel';
 import { PanelResizeHandles } from './PanelResizeHandles';
 
@@ -33,6 +37,7 @@ export interface ChatPaletteProps {
   messages: ChatMessage[];
   selectedNode: CanvasNode | null;
   selectedNodeThumbUrl: string | null;
+  referenceCount: number;
   onClearSelection: () => void;
   variantCount: VariantCount;
   onChangeVariantCount: (count: VariantCount) => void;
@@ -61,6 +66,7 @@ export function ChatPalette({
   messages,
   selectedNode,
   selectedNodeThumbUrl,
+  referenceCount,
   onClearSelection,
   variantCount,
   onChangeVariantCount,
@@ -355,10 +361,21 @@ export function ChatPalette({
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
               <span>
-                <strong style={{ color: 'var(--text-primary)' }}>Nieuw kaartje</strong> — klik op
-                een afbeelding op het canvas om verder te itereren.
+                <strong style={{ color: 'var(--text-primary)' }}>Nieuw kaartje</strong>. Klik op een
+                afbeelding op het canvas om verder te itereren.
               </span>
             </div>
+          )}
+          {referenceCount > 0 && (
+            <p className="mt-1.5 text-[10px]" style={{ color: 'var(--text-muted)' }}>
+              Referenties:{' '}
+              <strong style={{ color: 'var(--text-secondary)' }}>
+                {Array.from({ length: referenceCount }, (_, i) => referenceLabelForIndex(i)).join(
+                  ', ',
+                )}
+              </strong>{' '}
+              (verwijs in je opdracht naar deze letters)
+            </p>
           )}
         </div>
 
@@ -412,7 +429,7 @@ export function ChatPalette({
                 Welkom in de Atelier-chat
               </p>
               <p className="mt-1">
-                Stel je idee hier voor. Ik stel hooguit 2–3 korte verhelderende vragen, of klik
+                Stel je idee hier voor. Ik stel hooguit 2 tot 3 korte verhelderende vragen, of klik
                 direct op <strong>Direct genereren</strong> om meteen te beginnen.
               </p>
             </div>
@@ -688,7 +705,7 @@ export function ChatPalette({
 
           <button
             type="button"
-            onClick={() => onGenerateNow()}
+            onClick={() => onGenerateNow(draft.trim() || undefined)}
             disabled={isGenerating || !hasApiKey}
             title={
               selectedNode

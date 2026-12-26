@@ -1,4 +1,4 @@
-# Gezichtsbehoud & Identiteit (Referentiefoto's — Mensen)
+# Gezichtsbehoud & Identiteit (Referentiefoto's, Mensen)
 
 ## Doel
 
@@ -11,7 +11,7 @@ Zorg ervoor dat elke persoon uit de aangeleverde foto's in het uploadvak **Refer
    - Neem de **achtergrond, omgeving, meubels, belichting of oorspronkelijke pose** uit de referentiefoto **NIET** over.
    - Geef elke persoon altijd **nieuwe, passende kleding** en plaats hem/haar in een **volledig nieuwe achtergrond** die past bij de gekozen gelegenheid, stijl en beschrijving van het kaartje (tenzij de gebruiker expliciet vraagt om de originele kleding of achtergrond te behouden).
 2. **Kenmerkende gelaatsdetails:** Behoud typerende gezichtskenmerken zoals bril (montuur en vorm), moedervlekken, sproeten, littekens, rimpels, lachkuiltjes, leeftijdskenmerken en huidtint. Laat niemand willekeurig jonger, ouder of "gladder/generieker" lijken.
-3. **Geen gezichten vermengen:** Wanneer meerdere referentiefoto's worden aangeleverd, houd dan elke persoon als een afzonderlijke, duidelijke identiteit. Wissel geen gelaatstrekken, kapsels of brillen tussen personen.
+3. **Geen gezichten vermengen:** Wanneer meerdere referentiefoto's worden aangeleverd (gelabeld als `A`, `B`, `C`, enz.), houd dan elke persoon als een afzonderlijke, duidelijke identiteit. Wissel geen gelaatstrekken, kapsels of brillen tussen personen. Als de gebruiker naar een letter verwijst (bijv. "persoon A links, persoon B rechts"), volg die toewijzing dan exact.
 4. **Natuurlijke expressie:** Pas de uitdrukking alleen subtiel aan aan de sfeer van het kaartje (bijv. een warme glimlach bij een verjaardag, een rustige en serene uitdrukking bij innige deelneming), zonder de herkenbare mond- of oogvorm te verliezen.
 5. **Belichting zonder vervorming:** Stem de belichting en kleurtemperatuur op de gezichten geloofwaardig af op de nieuwe scène, maar vermijd harde schaduwen, overbelichting of effecten die de ogen of gelaatstrekken onleesbaar maken.
 6. **Artistieke stijlen (stijltransfer):** Ook bij sterk gestileerde keuzes (zoals klei/claymation, pentekening, potloodschets, retro, aquarel, origami, pixel art of stripboek) blijft het gezicht altijd een getrouwe artistieke vertaling van de echte persoon. Volg hiervoor altijd het bijbehorende `face_adaptation`-advies van de gekozen stijl.

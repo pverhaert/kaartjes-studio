@@ -173,17 +173,26 @@ pub async fn send_chat_message(
     .map_err(|e| AppError::db_error(format!("Taakfout: {e}")))??;
 
     let is_selected_iteration = selected_image.is_some() || selected_node_summary.is_some();
+    let ref_count = input.reference_asset_ids.len();
+    let selected_node_summary = selected_node_summary.map(|mut summary| {
+        if ref_count > 0 {
+            let labels = (0..ref_count)
+                .map(reference_label_for_index)
+                .collect::<Vec<_>>()
+                .join(", ");
+            summary.push_str(&format!(
+                " Beschikbare referentiefoto's voor gerichte verwijzing in opvolgprompts: {labels}."
+            ));
+        }
+        summary
+    });
 
     let system_instruction = state.skills.compose_prompt(&PromptContext {
         mode: SkillMode::Clarify,
         user_prompt: trimmed.to_string(),
         iteration_instruction: String::new(),
         design_settings: input.design_settings.clone(),
-        reference_count: if is_selected_iteration {
-            0
-        } else {
-            input.reference_asset_ids.len()
-        },
+        reference_count: ref_count,
         has_style_reference: if is_selected_iteration {
             false
         } else {
@@ -381,22 +390,22 @@ pub async fn generate_card_batch(
                     None => None,
                 };
 
-                // When iterating on a selected canvas card, attach ONLY that single parent image
-                // (never re-attach reference photos or style references).
-                let (refs, style_rec) = if p_node.is_some() {
-                    (Vec::new(), None)
-                } else {
-                    let mut refs = Vec::new();
-                    for aid in &reference_asset_ids {
-                        if let Ok(rec) = queries::get_asset_with_paths(&conn, aid) {
-                            refs.push(rec);
-                        }
+                // Always load active reference photos (labeled A, B, ...) so follow-up / iteration
+                // prompts in the Atelier-chat can still refer to them by letter. Style reference is
+                // only attached for new generations.
+                let mut refs = Vec::new();
+                for aid in &reference_asset_ids {
+                    if let Ok(rec) = queries::get_asset_with_paths(&conn, aid) {
+                        refs.push(rec);
                     }
-                    let style_rec = match style_asset_id {
+                }
+                let style_rec = if p_node.is_some() {
+                    None
+                } else {
+                    match style_asset_id {
                         Some(ref sid) => queries::get_asset_with_paths(&conn, sid).ok(),
                         None => None,
-                    };
-                    (refs, style_rec)
+                    }
                 };
 
                 (p_node, existing, cached, refs, style_rec, p_rec)
@@ -425,15 +434,15 @@ pub async fn generate_card_batch(
             };
 
             let mut ref_imgs = Vec::new();
+            for rec in &ref_records {
+                let bytes = storage::read_asset_bytes(&st.data_dir, &rec.relative_path)?;
+                ref_imgs.push(InlineImage {
+                    mime_type: rec.asset.mime_type.clone(),
+                    data_base64: BASE64_STANDARD.encode(&bytes),
+                });
+            }
             let mut style_img = None;
             if parent_img.is_none() {
-                for rec in &ref_records {
-                    let bytes = storage::read_asset_bytes(&st.data_dir, &rec.relative_path)?;
-                    ref_imgs.push(InlineImage {
-                        mime_type: rec.asset.mime_type.clone(),
-                        data_base64: BASE64_STANDARD.encode(&bytes),
-                    });
-                }
                 if let Some(ref rec) = style_record {
                     let bytes = storage::read_asset_bytes(&st.data_dir, &rec.relative_path)?;
                     style_img = Some(InlineImage {
@@ -531,15 +540,7 @@ pub async fn generate_card_batch(
         let sem = semaphore.clone();
         let client = state.http_client.clone();
         let key = api_key.expose().to_string();
-        let prompt = if variant_count > 1 {
-            format!(
-                "{full_base_prompt}\n\n## Variant {} van {}\nMaak een soortgelijke, hoogwaardige variant met een subtiel andere compositie of lichtval. Houd alle gezichten en exacte kaarttekst strikt identiek.",
-                idx + 1,
-                variant_count
-            )
-        } else {
-            full_base_prompt.clone()
-        };
+        let prompt = build_variant_prompt(&full_base_prompt, idx, variant_count, is_iteration);
         let req = ImageGenerationRequest {
             model_id: input.model_id.clone(),
             prompt: prompt.clone(),
@@ -1160,21 +1161,55 @@ struct SelectedBatchInputs<T> {
     image_role_notes: Vec<String>,
 }
 
-/// Strictly select ONLY the parent canvas image when iterating, or reference photos + optional
-/// style reference when generating a new card.
+/// Converts a 0-based index into spreadsheet-style letters: 0 -> A, 1 -> B, ..., 26 -> AA.
+fn reference_label_for_index(index: usize) -> String {
+    let mut n = index;
+    let mut label = String::new();
+    loop {
+        let ch = (b'A' + (n % 26) as u8) as char;
+        label.insert(0, ch);
+        if n < 26 {
+            break;
+        }
+        n = n / 26 - 1;
+    }
+    label
+}
+
+/// Select the parent canvas image plus labeled reference photos (`A`, `B`, ...) when iterating,
+/// or labeled reference photos plus optional style reference when generating a new card.
 fn select_batch_images<T>(
     parent: Option<T>,
     references: Vec<T>,
     style_ref: Option<T>,
 ) -> SelectedBatchInputs<T> {
     if let Some(parent_image) = parent {
+        let mut images = Vec::with_capacity(1 + references.len());
+        let mut image_role_notes = Vec::with_capacity(1 + references.len());
+        images.push(parent_image);
+        image_role_notes.push(
+            "Afbeelding 1: BASISAFBEELDING (het geselecteerde kaartje). Bewerk uitsluitend wat de gebruiker vraagt en houd al het overige exact identiek.".to_string(),
+        );
+
+        for (idx, img) in references.into_iter().enumerate() {
+            let label = reference_label_for_index(idx);
+            images.push(img);
+            image_role_notes.push(format!(
+                "Afbeelding {}: Referentiefoto {} (mens/dier). Beschikbaar voor gerichte verwijzing in de opdracht (bijv. \"{}\", \"persoon {}\", \"dier {}\" of \"foto {}\"). Gebruik deze foto alleen als de gebruiker ernaar verwijst.",
+                images.len(),
+                label,
+                label,
+                label,
+                label,
+                label
+            ));
+        }
+
         return SelectedBatchInputs {
-            images: vec![parent_image],
+            images,
             loaded_ref_count: 0,
             has_style_ref: false,
-            image_role_notes: vec![
-                "Afbeelding 1: ENIGE bronafbeelding (de door de gebruiker geselecteerde variant). Bewerk UITSLUITEND deze afbeelding; verander niets aan andere varianten en behoud compositie, gezicht(en), stijl en kaarttekst exact intact behalve wat expliciet wordt gevraagd aan te passen.".to_string(),
-            ],
+            image_role_notes,
         };
     }
 
@@ -1182,18 +1217,20 @@ fn select_batch_images<T>(
     let mut image_role_notes = Vec::with_capacity(references.len() + usize::from(style_ref.is_some()));
 
     let loaded_ref_count = references.len();
-    for img in references {
+    for (idx, img) in references.into_iter().enumerate() {
+        let label = reference_label_for_index(idx);
         images.push(img);
         image_role_notes.push(format!(
-            "Afbeelding {}: Referentiefoto (mens/dier) — neem UITSLUITEND het gezicht/hoofd (en bij dieren het dier zelf) duidelijk herkenbaar over. Neem de kleding, pose en achtergrond uit deze foto NIET over; geef personen nieuwe kleding en een nieuwe achtergrond die passen bij het kaartje (tenzij de gebruiker expliciet anders vraagt).",
-            images.len()
+            "Afbeelding {}: Referentiefoto {} (mens/dier). Neem uitsluitend het gezicht/hoofd (en bij dieren het dier zelf) duidelijk herkenbaar over. Neem de kleding, pose en achtergrond uit deze foto niet over; geef personen nieuwe kleding en een nieuwe achtergrond die passen bij het kaartje (tenzij de gebruiker expliciet anders vraagt).",
+            images.len(),
+            label
         ));
     }
 
     let has_style_ref = if let Some(style_image) = style_ref {
         images.push(style_image);
         image_role_notes.push(format!(
-            "Afbeelding {}: Stijlreferentie ('In de stijl van') — neem sfeer/stijl/textuur over, vervorm geen gezichten.",
+            "Afbeelding {}: Stijlreferentie ('In de stijl van'): neem sfeer, stijl en textuur over, vervorm geen gezichten.",
             images.len()
         ));
         true
@@ -1206,6 +1243,30 @@ fn select_batch_images<T>(
         loaded_ref_count,
         has_style_ref,
         image_role_notes,
+    }
+}
+
+fn build_variant_prompt(
+    full_base_prompt: &str,
+    idx: u32,
+    variant_count: u8,
+    is_iteration: bool,
+) -> String {
+    if variant_count <= 1 {
+        return full_base_prompt.to_string();
+    }
+    if is_iteration {
+        format!(
+            "{full_base_prompt}\n\n## Variant {} van {}\nVoer de gevraagde wijziging nauwkeurig uit en houd al het overige exact hetzelfde als in de bronafbeelding. De opdracht van de gebruiker heeft altijd voorrang.",
+            idx + 1,
+            variant_count
+        )
+    } else {
+        format!(
+            "{full_base_prompt}\n\n## Variant {} van {}\nMaak een soortgelijke, hoogwaardige variant met een subtiel andere compositie of lichtval. Houd alle gezichten en exacte kaarttekst strikt identiek.",
+            idx + 1,
+            variant_count
+        )
     }
 }
 
@@ -1390,27 +1451,55 @@ mod tests {
     }
 
     #[test]
-    fn iteration_selects_only_parent_image_and_excludes_refs_and_style() {
+    fn iteration_includes_parent_plus_labeled_refs_and_excludes_style() {
         let selected = select_batch_images(
             Some("selected-parent"),
             vec!["ref-1", "ref-2"],
             Some("style-1"),
         );
-        assert_eq!(selected.images, vec!["selected-parent"]);
+        assert_eq!(selected.images, vec!["selected-parent", "ref-1", "ref-2"]);
         assert_eq!(selected.loaded_ref_count, 0);
         assert!(!selected.has_style_ref);
-        assert_eq!(selected.image_role_notes.len(), 1);
-        assert!(selected.image_role_notes[0].contains("ENIGE bronafbeelding"));
+        assert_eq!(selected.image_role_notes.len(), 3);
+        assert!(selected.image_role_notes[0].contains("BASISAFBEELDING"));
+        assert!(selected.image_role_notes[1].contains("Referentiefoto A"));
+        assert!(selected.image_role_notes[2].contains("Referentiefoto B"));
     }
 
     #[test]
-    fn new_generation_includes_reference_photos_and_optional_style_reference() {
+    fn new_generation_includes_labeled_reference_photos_and_optional_style_reference() {
         let selected = select_batch_images(None, vec!["ref-1", "ref-2"], Some("style-1"));
         assert_eq!(selected.images, vec!["ref-1", "ref-2", "style-1"]);
         assert_eq!(selected.loaded_ref_count, 2);
         assert!(selected.has_style_ref);
         assert_eq!(selected.image_role_notes.len(), 3);
-        assert!(selected.image_role_notes[0].starts_with("Afbeelding 1: Referentiefoto"));
+        assert!(selected.image_role_notes[0].starts_with("Afbeelding 1: Referentiefoto A"));
+        assert!(selected.image_role_notes[1].starts_with("Afbeelding 2: Referentiefoto B"));
         assert!(selected.image_role_notes[2].starts_with("Afbeelding 3: Stijlreferentie"));
+    }
+
+    #[test]
+    fn reference_label_for_index_handles_a_to_z_and_beyond() {
+        assert_eq!(reference_label_for_index(0), "A");
+        assert_eq!(reference_label_for_index(1), "B");
+        assert_eq!(reference_label_for_index(25), "Z");
+        assert_eq!(reference_label_for_index(26), "AA");
+    }
+
+    #[test]
+    fn iteration_variant_prompt_does_not_freeze_card_text_or_alter_composition() {
+        let prompt = build_variant_prompt("BASE", 0, 2, true);
+        assert!(prompt.contains("Variant 1 van 2"));
+        assert!(prompt.contains("exact hetzelfde"));
+        assert!(prompt.contains("heeft altijd voorrang"));
+        assert!(!prompt.contains("exacte kaarttekst strikt identiek"));
+        assert!(!prompt.contains("subtiel andere compositie of lichtval"));
+
+        let single = build_variant_prompt("BASE", 0, 1, true);
+        assert_eq!(single, "BASE");
+
+        let new_gen = build_variant_prompt("BASE", 1, 2, false);
+        assert!(new_gen.contains("Variant 2 van 2"));
+        assert!(new_gen.contains("subtiel andere compositie of lichtval"));
     }
 }

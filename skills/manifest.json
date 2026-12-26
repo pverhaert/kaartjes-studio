@@ -133,16 +133,7 @@
       "card_text",
       "user_prompt"
     ],
-    "iterate": [
-      "person_face_preservation",
-      "pet_preservation",
-      "style_reference",
-      "follow_up_iterate",
-      "style",
-      "composition_format",
-      "card_text",
-      "iteration_instruction"
-    ],
+    "iterate": ["follow_up_iterate", "iteration_instruction"],
     "upscale": ["ai_upscale", "person_face_preservation", "card_text"],
     "transcribe": ["transcribe_audio"]
   }

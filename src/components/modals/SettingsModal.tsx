@@ -517,7 +517,7 @@ export function SettingsModal({
                   style={{ color: showAllModels ? 'var(--warning)' : 'var(--text-muted)' }}
                 >
                   {showAllModels
-                    ? `Alle ${models.length} modellen zichtbaar — slim filter staat uit`
+                    ? `Alle ${models.length} modellen zichtbaar (slim filter staat uit)`
                     : `Toont ${chatFilteredCount} chatmodellen van ${models.length}`}
                 </p>
               </label>
@@ -551,7 +551,7 @@ export function SettingsModal({
                   style={{ color: showAllModels ? 'var(--warning)' : 'var(--text-muted)' }}
                 >
                   {showAllModels
-                    ? `Alle ${models.length} modellen zichtbaar — slim filter staat uit`
+                    ? `Alle ${models.length} modellen zichtbaar (slim filter staat uit)`
                     : `Toont ${imageFilteredCount} beeldgeneratiemodellen van ${models.length}`}
                 </p>
               </label>
@@ -573,7 +573,7 @@ export function SettingsModal({
                   <strong className="font-semibold" style={{ color: 'var(--text-primary)' }}>
                     Toon alle modellen
                   </strong>{' '}
-                  — zet uit voor het strikte filter op geschikte chat- en beeldgeneratiemodellen.
+                  : zet uit voor het strikte filter op geschikte chat- en beeldgeneratiemodellen.
                 </span>
               </label>
 
@@ -800,7 +800,7 @@ export function SettingsModal({
               className="studio-input rounded-xl px-3.5 py-2 font-mono text-xs break-all"
               style={{ color: 'var(--text-secondary)' }}
             >
-              {settings.dataDirectory || '—'}
+              {settings.dataDirectory || '-'}
             </div>
 
             <label className="flex cursor-pointer items-center gap-2 text-xs">

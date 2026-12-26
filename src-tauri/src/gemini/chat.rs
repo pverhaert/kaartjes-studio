@@ -275,8 +275,8 @@ pub fn parse_clarify_response(raw_text: &str) -> ClarifyChatResponse {
         // 1. Preferred schema: `{ reply, suggestedPrompt?, readyToGenerate }`.
         if let Some(reply) = first_non_empty_str(&map, &["reply"]) {
             return ClarifyChatResponse {
-                reply,
-                suggested_prompt,
+                reply: strip_fancy_dashes(&reply),
+                suggested_prompt: suggested_prompt.map(|s| strip_fancy_dashes(&s)),
                 ready_to_generate,
             };
         }
@@ -303,8 +303,8 @@ pub fn parse_clarify_response(raw_text: &str) -> ClarifyChatResponse {
                 sections.push(text);
             }
             return ClarifyChatResponse {
-                reply: sections.join("\n\n"),
-                suggested_prompt,
+                reply: strip_fancy_dashes(&sections.join("\n\n")),
+                suggested_prompt: suggested_prompt.map(|s| strip_fancy_dashes(&s)),
                 ready_to_generate,
             };
         }
@@ -314,8 +314,8 @@ pub fn parse_clarify_response(raw_text: &str) -> ClarifyChatResponse {
             first_non_empty_str(&map, &["message", "text", "response", "antwoord", "output", "content"])
         {
             return ClarifyChatResponse {
-                reply,
-                suggested_prompt,
+                reply: strip_fancy_dashes(&reply),
+                suggested_prompt: suggested_prompt.map(|s| strip_fancy_dashes(&s)),
                 ready_to_generate,
             };
         }
@@ -339,14 +339,14 @@ pub fn parse_clarify_response(raw_text: &str) -> ClarifyChatResponse {
             fallback_parts.join("\n\n")
         };
         return ClarifyChatResponse {
-            reply,
-            suggested_prompt,
+            reply: strip_fancy_dashes(&reply),
+            suggested_prompt: suggested_prompt.map(|s| strip_fancy_dashes(&s)),
             ready_to_generate,
         };
     }
 
     ClarifyChatResponse {
-        reply: raw_text.trim().to_string(),
+        reply: strip_fancy_dashes(raw_text.trim()),
         suggested_prompt: None,
         ready_to_generate: false,
     }
@@ -388,14 +388,22 @@ fn extract_question_text(value: &Value) -> Option<String> {
     None
 }
 
+fn strip_fancy_dashes(input: &str) -> String {
+    input
+        .replace(" \u{2014} ", ", ")
+        .replace('\u{2014}', ", ")
+        .replace('\u{2013}', "-")
+}
+
 fn clean_enhanced_prompt(raw: &str) -> String {
     let unfenced = strip_markdown_code_fence(raw);
     let trimmed = unfenced.trim();
-    if trimmed.len() >= 2 && trimmed.starts_with('"') && trimmed.ends_with('"') {
-        trimmed[1..trimmed.len() - 1].trim().to_string()
+    let stripped = if trimmed.len() >= 2 && trimmed.starts_with('"') && trimmed.ends_with('"') {
+        trimmed[1..trimmed.len() - 1].trim()
     } else {
-        trimmed.to_string()
-    }
+        trimmed
+    };
+    strip_fancy_dashes(stripped)
 }
 
 fn strip_markdown_code_fence(raw: &str) -> String {

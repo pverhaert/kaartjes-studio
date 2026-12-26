@@ -297,11 +297,30 @@ impl SkillsLoader {
     pub fn reference_summary(&self, reference_count: usize, has_style_reference: bool) -> String {
         let refs = match reference_count {
             0 => "Geen referentiefoto's (mensen/dieren) bijgevoegd.".to_string(),
-            1 => "1 referentiefoto (mensen/dieren) bijgevoegd: behoud gezicht/dier strikt herkenbaar.".to_string(),
-            n => format!("{n} referentiefoto's (mensen/dieren) bijgevoegd: behoud alle gezichten/dieren strikt herkenbaar zonder te vermengen."),
+            1 => "1 referentiefoto (A, mens/dier) bijgevoegd: behoud gezicht/dier strikt herkenbaar.".to_string(),
+            n => {
+                let labels = (0..n)
+                    .map(|idx| {
+                        let mut x = idx;
+                        let mut label = String::new();
+                        loop {
+                            label.insert(0, (b'A' + (x % 26) as u8) as char);
+                            if x < 26 {
+                                break;
+                            }
+                            x = x / 26 - 1;
+                        }
+                        label
+                    })
+                    .collect::<Vec<_>>()
+                    .join(", ");
+                format!(
+                    "{n} referentiefoto's ({labels}, mensen/dieren) bijgevoegd: behoud alle gezichten/dieren strikt herkenbaar zonder te vermengen en volg eventuele verwijzingen naar deze letters exact."
+                )
+            }
         };
         let style_ref = if has_style_reference {
-            "Stijlreferentie ('In de stijl van'): JA — neem kleurenpalet, medium en textuur over zonder gezichten te vervormen."
+            "Stijlreferentie ('In de stijl van'): JA, neem kleurenpalet, medium en textuur over zonder gezichten te vervormen."
         } else {
             "Stijlreferentie ('In de stijl van'): NEE."
         };
@@ -513,7 +532,7 @@ mod tests {
                 format_id: "a5_portrait".to_string(),
                 occasion_id: "verjaardag".to_string(),
                 style_id: "aquarel".to_string(),
-                card_text: "Gefeliciteerd Sofía — 50 jaar!".to_string(),
+                card_text: "Gefeliciteerd Sofía, 50 jaar!".to_string(),
                 variant_count: 2,
                 resolution: ImageResolution::R1k,
                 ..Default::default()
@@ -529,7 +548,7 @@ mod tests {
         assert!(prompt.contains("Gezichtsbehoud"));
         assert!(prompt.contains("Dierenbehoud"));
         assert!(prompt.contains("Stijlreferentie"));
-        assert!(prompt.contains("Gefeliciteerd Sofía — 50 jaar!"));
+        assert!(prompt.contains("Gefeliciteerd Sofía, 50 jaar!"));
         assert!(prompt.contains("a5_portrait"));
         assert!(prompt.contains("2:3"));
         assert!(prompt.contains("Gezichtsaanpassing (verplicht)"));
@@ -587,5 +606,42 @@ mod tests {
             assert!(!prompt.is_empty(), "Empty prompt for mode {mode:?}");
             assert!(!prompt.contains("{{"), "Unreplaced placeholder in mode {mode:?}: {prompt}");
         }
+    }
+
+    #[test]
+    fn iterate_prompt_prioritizes_user_instruction_over_stale_card_text_and_style() {
+        let loader = SkillsLoader::load_default(None).unwrap();
+        let prompt = loader
+            .compose_prompt(&PromptContext {
+                mode: SkillMode::Iterate,
+                user_prompt: r#"Vervang enkel de tekst "Beste wensen voor 2027" door "Prettig kerstfeest"."#.to_string(),
+                iteration_instruction: r#"Vervang enkel de tekst "Beste wensen voor 2027" door "Prettig kerstfeest"."#.to_string(),
+                design_settings: CardDesignSettings {
+                    format_id: "3:4".to_string(),
+                    occasion_id: "kerstmis".to_string(),
+                    style_id: "aquarel".to_string(),
+                    card_text: "Beste wensen voor 2027".to_string(),
+                    ..Default::default()
+                },
+                reference_count: 0,
+                has_style_reference: false,
+                ..Default::default()
+            })
+            .unwrap();
+
+        assert!(prompt.contains("Prettig kerstfeest"));
+        assert!(prompt.contains("absolute voorrang"));
+        assert!(
+            !prompt.contains("# Kaarttekst (Exacte Weergave & Typografie)"),
+            "Stale card-text skill must not override iteration instructions"
+        );
+        assert!(
+            !prompt.contains("# Visuele stijl:"),
+            "Style skill must not override iteration instructions"
+        );
+        assert!(
+            !prompt.contains("# Formaat, Kadering & Compositie"),
+            "Composition skill must not override iteration instructions"
+        );
     }
 }

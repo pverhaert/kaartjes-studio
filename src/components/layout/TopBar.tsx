@@ -96,7 +96,7 @@ export function TopBar({
               borderColor: 'var(--danger-border)',
               color: 'var(--danger)',
             }}
-            title="Datamap niet bereikbaar — open Instellingen"
+            title="Datamap niet bereikbaar: open Instellingen"
           >
             <AlertTriangle className="h-3.5 w-3.5" />
             <span className="hidden md:inline">Datamap onbereikbaar</span>

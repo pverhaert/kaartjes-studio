@@ -34,6 +34,7 @@ import {
   groupOccasions,
   groupStyles,
   isSupportedImageFile,
+  referenceLabelForIndex,
 } from '../../lib/formatHelpers';
 import {
   formatRecordingDuration,
@@ -416,8 +417,9 @@ export function ControlsPalette({
             >
               {referenceAssets.length > 0 && (
                 <div className="mb-2 grid grid-cols-4 gap-1.5">
-                  {referenceAssets.map((asset) => {
+                  {referenceAssets.map((asset, index) => {
                     const thumb = assetUrls[asset.id];
+                    const refLabel = referenceLabelForIndex(index);
                     return (
                       <div
                         key={asset.id}
@@ -426,12 +428,12 @@ export function ControlsPalette({
                           borderColor: 'var(--border-subtle)',
                           backgroundColor: 'var(--surface-muted)',
                         }}
-                        title={asset.originalName}
+                        title={`Referentiefoto ${refLabel}: ${asset.originalName}`}
                       >
                         {thumb ? (
                           <img
                             src={thumb}
-                            alt={asset.originalName}
+                            alt={`Referentiefoto ${refLabel}: ${asset.originalName}`}
                             className="h-full w-full object-cover"
                           />
                         ) : (
@@ -442,12 +444,19 @@ export function ControlsPalette({
                             />
                           </div>
                         )}
+                        <span
+                          className="pointer-events-none absolute left-1 top-1 flex h-5 min-w-[20px] items-center justify-center rounded-md px-1 text-[10px] font-bold leading-none text-white shadow-sm"
+                          style={{ backgroundColor: 'rgba(15, 23, 42, 0.8)' }}
+                          aria-label={`Referentiefoto ${refLabel}`}
+                        >
+                          {refLabel}
+                        </span>
                         <button
                           type="button"
                           onClick={() => void onRemoveAsset(asset.id)}
                           className="absolute right-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-black/65 text-white opacity-0 transition group-hover:opacity-100 focus:opacity-100"
-                          title="Foto verwijderen"
-                          aria-label="Foto verwijderen"
+                          title={`Foto ${refLabel} verwijderen`}
+                          aria-label={`Foto ${refLabel} verwijderen`}
                         >
                           <X className="h-3 w-3" />
                         </button>
@@ -510,8 +519,8 @@ export function ControlsPalette({
               </div>
             </div>
             <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-              Alleen gezichten worden herkenbaar overgenomen — kleding en achtergrond passen mee
-              aan.
+              Verwijs in prompts en opvolgprompts met letters (bijv. &quot;persoon A links&quot;).
+              Alleen gezichten worden herkenbaar overgenomen; kleding en achtergrond passen mee aan.
             </p>
           </section>
 
@@ -789,7 +798,7 @@ export function ControlsPalette({
             )}
           </section>
 
-          {/* Variant count segmented control (1–5) */}
+          {/* Variant count segmented control (1-5) */}
           <section className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold" style={{ color: 'var(--text-primary)' }}>

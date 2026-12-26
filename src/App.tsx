@@ -89,6 +89,73 @@ const DEFAULT_DESIGN_SETTINGS: CardDesignSettings = {
   resolution: '1K',
 };
 
+const LAST_DESIGN_SETTINGS_KEY = 'kaartjes-studio.last-design-settings';
+
+function loadLastDesignSettings(
+  fallbackResolution: CardDesignSettings['resolution'],
+): CardDesignSettings {
+  const base: CardDesignSettings = {
+    ...DEFAULT_DESIGN_SETTINGS,
+    resolution: fallbackResolution,
+  };
+  try {
+    const raw = window.localStorage.getItem(LAST_DESIGN_SETTINGS_KEY);
+    if (!raw) return base;
+    const parsed = JSON.parse(raw) as Partial<CardDesignSettings>;
+    if (typeof parsed !== 'object' || parsed === null) return base;
+    const variantCount =
+      parsed.variantCount === 1 ||
+      parsed.variantCount === 2 ||
+      parsed.variantCount === 3 ||
+      parsed.variantCount === 4 ||
+      parsed.variantCount === 5
+        ? parsed.variantCount
+        : base.variantCount;
+    const resolution =
+      parsed.resolution === '1K' || parsed.resolution === '2K' || parsed.resolution === '4K'
+        ? parsed.resolution
+        : base.resolution;
+    return {
+      formatId:
+        typeof parsed.formatId === 'string' && parsed.formatId.trim()
+          ? parsed.formatId
+          : base.formatId,
+      occasionId:
+        typeof parsed.occasionId === 'string' && parsed.occasionId.trim()
+          ? parsed.occasionId
+          : base.occasionId,
+      customOccasion:
+        typeof parsed.customOccasion === 'string' ? parsed.customOccasion : base.customOccasion,
+      styleId:
+        typeof parsed.styleId === 'string' && parsed.styleId.trim() ? parsed.styleId : base.styleId,
+      customStyle: typeof parsed.customStyle === 'string' ? parsed.customStyle : base.customStyle,
+      cardText: '',
+      variantCount,
+      resolution,
+    };
+  } catch {
+    return base;
+  }
+}
+
+function saveLastDesignSettings(next: CardDesignSettings): void {
+  try {
+    const toPersist: CardDesignSettings = {
+      formatId: next.formatId,
+      occasionId: next.occasionId,
+      customOccasion: next.customOccasion,
+      styleId: next.styleId,
+      customStyle: next.customStyle,
+      cardText: '',
+      variantCount: next.variantCount,
+      resolution: next.resolution,
+    };
+    window.localStorage.setItem(LAST_DESIGN_SETTINGS_KEY, JSON.stringify(toPersist));
+  } catch {
+    // Ignore storage quota or privacy-mode errors
+  }
+}
+
 const DEFAULT_VIEWPORT: Viewport = { x: 0, y: 0, zoom: 1 };
 
 // Matches TopBar (`top-20` palette clearance), ControlsPalette (`left-4 w-[328px]`),
@@ -518,7 +585,7 @@ export default function App() {
     async function boot() {
       if (!isTauriRuntime()) {
         setDesktopNotice(
-          'Voorbeeldweergave in browser — start via Tauri om lokaal op te slaan en Gemini aan te roepen.',
+          'Voorbeeldweergave in browser: start via Tauri om lokaal op te slaan en Gemini aan te roepen.',
         );
         setIsLoadingBoot(false);
         return;
@@ -548,10 +615,7 @@ export default function App() {
           const created = await createProject({
             title: 'Mijn eerste kaartje',
             description: 'Nieuw project in Kaartjes Studio',
-            designSettings: {
-              ...DEFAULT_DESIGN_SETTINGS,
-              resolution: loadedSettings.defaultResolution,
-            },
+            designSettings: loadLastDesignSettings(loadedSettings.defaultResolution),
           });
           if (!cancelled) {
             setProjects([created.project]);
@@ -726,6 +790,7 @@ export default function App() {
     (patch: Partial<CardDesignSettings>) => {
       setDesignSettings((prev) => {
         const next = { ...prev, ...patch };
+        saveLastDesignSettings(next);
         if (activeProject && isTauriRuntime()) {
           if (designSaveTimerRef.current) {
             clearTimeout(designSaveTimerRef.current);
@@ -1378,10 +1443,7 @@ export default function App() {
         const detail = await createProject({
           title,
           description,
-          designSettings: {
-            ...DEFAULT_DESIGN_SETTINGS,
-            resolution: settings.defaultResolution,
-          },
+          designSettings: loadLastDesignSettings(settings.defaultResolution),
         });
         setProjects((prev) => [detail.project, ...prev]);
         applyProjectDetail(detail);
@@ -1437,7 +1499,10 @@ export default function App() {
             const detail = await getProjectDetail(nextProject.id);
             applyProjectDetail(detail);
           } else {
-            const created = await createProject({ title: 'Nieuw kaartje' });
+            const created = await createProject({
+              title: 'Nieuw kaartje',
+              designSettings: loadLastDesignSettings(settings.defaultResolution),
+            });
             setProjects([created.project]);
             applyProjectDetail(created);
           }
@@ -1447,7 +1512,13 @@ export default function App() {
         pushToast(formatErrorMessage(err, 'Project verwijderen mislukt.'), 'error');
       }
     },
-    [activeProject?.project.id, applyProjectDetail, projects, pushToast],
+    [
+      activeProject?.project.id,
+      applyProjectDetail,
+      projects,
+      pushToast,
+      settings.defaultResolution,
+    ],
   );
 
   // Global keyboard shortcuts (Esc, Ctrl+0, Ctrl+=/-)
@@ -1621,6 +1692,7 @@ export default function App() {
         messages={activeProject?.messages ?? []}
         selectedNode={selectedNode}
         selectedNodeThumbUrl={selectedNode ? (thumbUrls[selectedNode.assetId] ?? null) : null}
+        referenceCount={referenceAssets.length}
         onClearSelection={() => setSelectedNodeId(null)}
         variantCount={designSettings.variantCount}
         onChangeVariantCount={(variantCount) => handleChangeDesignSettings({ variantCount })}

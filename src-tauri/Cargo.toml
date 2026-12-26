@@ -1,6 +1,6 @@
 [package]
 name = "kaartjes-studio"
-version = "0.1.0"
+version = "0.1.1"
 description = "Kaartjes Studio — Windows-desktopapp voor het ontwerpen van gepersonaliseerde kaartjes met Gemini op een oneindig canvas."
 authors = ["Kaartjes Studio"]
 edition = "2021"

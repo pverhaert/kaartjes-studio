@@ -39,4 +39,4 @@ Stem de compositie, beelduitsnede en veilige marges precies af op het gekozen be
 3. **Ademruimte voor tekst:** Als `card_text` is ingevuld, plan vooraf een rustige, egale of zacht onscherpe zone met voldoende ruimte zodat de typografie natuurlijk past binnen `{{aspect_ratio}}`.
 4. **Geen harde randafsnijding:** Snijd hoofden, oren, kin, handen of belangrijke symbolen niet ongelukkig af bij de rand van het beeld.
 5. **Leesbaarheid op klein formaat:** Een kaartje wordt vaak eerst op een telefoonscherm bekeken. Zorg voor sterk figuur-achtergrondcontrast en duidelijke silhouetten.
-6. **Geen mockups:** Genereer het **platte kaartontwerp zelf** dat het volledige beeldvlak vult — geen gefotografeerde tafel, enveloppe, handen die een kaart vasthouden of 3D-schaduwmockup (tenzij de gebruiker er expliciet om vraagt).
+6. **Geen mockups:** Genereer het **platte kaartontwerp zelf** dat het volledige beeldvlak vult; geen gefotografeerde tafel, enveloppe, handen die een kaart vasthouden of 3D-schaduwmockup (tenzij de gebruiker er expliciet om vraagt).
